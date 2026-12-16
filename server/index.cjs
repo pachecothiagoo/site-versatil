@@ -52,6 +52,8 @@ function json(res, status, obj) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
+    if (url.pathname.startsWith("/api/account/"))
+      return await require("./accounts.cjs")(req, res, url.pathname.slice(13));
     if (
       ["GET", "HEAD"].includes(req.method) &&
       (await servePublic(req, res, url.pathname))
@@ -108,7 +110,10 @@ const server = http.createServer(async (req, res) => {
         // Never build a public URL from proxy headers supplied by a visitor.
         return json(res, 201, {
           url:
-            (BASE || "http://localhost:" + server.address().port) + "/pedidos/" + token + ".pdf",
+            (BASE || "http://localhost:" + server.address().port) +
+            "/pedidos/" +
+            token +
+            ".pdf",
           public: !!BASE,
           expiresAt: new Date(now + DAYS * 86400000).toISOString(),
         });
@@ -171,4 +176,3 @@ const timer = setInterval(() => {
   if (!storing) clean().catch(console.error);
 }, 3600000);
 timer.unref();
-

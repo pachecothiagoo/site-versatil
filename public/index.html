@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./assets/images/marca.png" />
     <title>Versátil — Moda Masculina | Laguna, SC</title>
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/shopping.css" />
@@ -30,6 +31,19 @@
         >
       </nav>
       <div class="utilities">
+        <button id="myAccount" aria-label="Minha conta" title="Minha conta">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M3 22v-2a9 9 0 0 1 18 0v2" />
+          </svg>
+        </button>
         <button id="findPiece" aria-label="Buscar na coleção">
           <svg
             width="21"
@@ -339,6 +353,41 @@
     <script src="./js/navigation.js"></script>
     <script src="./js/pdf.js"></script>
     <script src="./js/checkout.js"></script>
+    <dialog id="account" aria-labelledby="accountTitle">
+      <div class="accountBrand">
+        <img
+          src="./assets/images/marca.png"
+          alt="Versátil Moda Masculina"
+        /><button type="button" aria-label="Fechar minha conta" class="close">
+          ×
+        </button>
+      </div>
+      <div class="accountBody">
+        <h2 id="accountTitle">Minha conta</h2>
+        <form id="credentials">
+          <label
+            >E-mail<input
+              type="email"
+              name="email"
+              autocomplete="username"
+              required
+              maxlength="254" /></label
+          ><label
+            >Senha<input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required
+              maxlength="256" /></label
+          ><button class="add">Entrar →</button>
+        </form>
+        <button id="accountMode">Criar uma conta</button>
+        <div id="socialLogin"></div>
+        <p role="status" id="accountStatus"></p>
+        <button id="signOut" hidden>Sair da conta</button>
+      </div>
+    </dialog>
+    <script src="./js/account.js"></script>
     <script src="./js/main.js"></script>
   </body>
 </html>
