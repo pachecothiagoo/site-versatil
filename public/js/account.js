@@ -28,6 +28,7 @@
   function render() {
     const signed = !!session.email;
     entry.classList.toggle("signed", signed);
+    entry.querySelector("span").textContent = signed ? "Conta" : "Entrar";
     form.hidden = mode.hidden = signed;
     providers.hidden = signed;
     out.hidden = !signed;
@@ -58,7 +59,7 @@
       delete modal.dataset.busy;
     }
   }
-  async function social(provider) {
+  async function firebaseClient() {
     const base = "https://www.gstatic.com/firebasejs/11.10.0/";
     if (!sdk) {
       const [app, auth] = await Promise.all([
@@ -67,14 +68,25 @@
       ]);
       sdk = { auth, client: auth.getAuth(app.initializeApp(session.config)) };
     }
-    const { auth, client } = sdk;
-    await auth.setPersistence(client, auth.inMemoryPersistence);
+    return sdk;
+  }
+  async function social(provider) {
+    const { auth, client } = await firebaseClient();
+    await auth.setPersistence(
+      client,
+      session.cloud ? auth.browserLocalPersistence : auth.inMemoryPersistence,
+    );
     const identity =
       provider === "google"
         ? new auth.GoogleAuthProvider()
         : new auth.OAuthProvider("apple.com");
     identity.addScope("email");
     const result = await auth.signInWithPopup(client, identity);
+    if (session.cloud) {
+      session.email = result.user.email;
+      render();
+      return;
+    }
     try {
       Object.assign(
         session,
@@ -87,6 +99,11 @@
   }
   async function load() {
     session = await api("session");
+    if (session.cloud && session.config) {
+      const { client } = await firebaseClient();
+      await client.authStateReady();
+      session.email = client.currentUser?.email;
+    }
     providers.replaceChildren();
     for (const provider of session.providers || []) {
       if (!["google", "apple"].includes(provider)) continue;
@@ -116,6 +133,19 @@
     e.preventDefault();
     work(async () => {
       const data = Object.fromEntries(new FormData(form));
+      if (session.cloud) {
+        if (!session.config) throw Error("O acesso à conta está em ativação.");
+        const { auth, client } = await firebaseClient();
+        await auth.setPersistence(client, auth.browserLocalPersistence);
+        const sign = registering
+          ? auth.createUserWithEmailAndPassword
+          : auth.signInWithEmailAndPassword;
+        const result = await sign(client, data.email, data.password);
+        session.email = result.user.email;
+        form.reset();
+        render();
+        return;
+      }
       Object.assign(
         session,
         await api(registering ? "register" : "login", data),
@@ -126,7 +156,10 @@
   };
   out.onclick = () =>
     work(async () => {
-      await api("logout", {});
+      if (session.cloud) {
+        const { auth, client } = await firebaseClient();
+        await auth.signOut(client);
+      } else await api("logout", {});
       session.email = null;
       registering = false;
       render();

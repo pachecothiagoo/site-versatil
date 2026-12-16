@@ -694,3 +694,35 @@ body:has(#guide[open]) {
     display: none;
   }
 }
+#myAccount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-width: 44px;
+  padding: 0 8px;
+  font:
+    700 12px DM,
+    Arial;
+  text-transform: uppercase;
+}
+#socialLogin {
+  display: grid;
+  gap: 8px;
+}
+#socialLogin button {
+  margin: 0;
+  border: 1px solid #9f9077;
+  text-decoration: none;
+  font-weight: 700;
+}
+@media (max-width: 460px) {
+  header nav:not(.expanded) .insta {
+    display: none;
+  }
+  #myAccount {
+    font-size: 11px;
+    padding: 0 3px;
+  }
+}

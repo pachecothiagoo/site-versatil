@@ -52,6 +52,7 @@ module.exports = async function account(req, res, route) {
     );
   if (req.method === "GET" && route === "session") {
     const user =
+      !process.env.VERCEL &&
       cookie &&
       db()
         .prepare(
@@ -61,6 +62,7 @@ module.exports = async function account(req, res, route) {
     const settings = config(),
       ready = Object.values(settings).every(Boolean);
     return send(200, {
+      cloud: !!process.env.VERCEL,
       email: user?.email || null,
       config: ready ? settings : null,
       providers: ready
