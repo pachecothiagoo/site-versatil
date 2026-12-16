@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Versátil — Moda Masculina | Laguna, SC</title>
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/shopping.css" />
+    <link rel="stylesheet" href="./css/interactions.css" />
+    <link rel="stylesheet" href="./css/storefront.css" />
+    <link rel="stylesheet" href="./css/orders.css" />
+    <link rel="stylesheet" href="./css/cart.css" />
+    <!-- Font licenses in assets/fonts/LICENSE.txt -->
+  </head>
+  <body>
+    <header>
+      <a href="#inicio"
+        ><img src="./assets/images/marca.png" alt="Versátil Moda Masculina"
+      /></a>
+      <nav aria-label="Principal">
+        <a href="#novidades">Novidades</a><a href="#colecao">Coleção</a
+        ><a href="#historia">Nossa história</a><a href="#loja">A loja</a
+        ><a href="#look">Compre o look</a
+        ><a
+          class="insta"
+          href="https://www.instagram.com/lojaversatil013/"
+          target="_blank"
+          rel="noopener"
+          >Instagram ↗</a
+        >
+      </nav>
+      <div class="utilities">
+        <button id="findPiece" aria-label="Buscar na coleção">
+          <svg
+            width="21"
+            height="21"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="10" cy="10" r="7.5" />
+            <path d="m16 16 6 6" />
+          </svg></button
+        ><button
+          aria-controls="drawer"
+          aria-haspopup="dialog"
+          id="openCart"
+          aria-label="Abrir carrinho"
+        >
+          <svg
+            width="21"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M3 7h15l1 15H2ZM7 9V5a3.5 3.5 0 017 0v4" /></svg
+          ><span id="bagText">Carrinho</span> (<span id="count">0</span>)
+        </button>
+      </div>
+    </header>
+    <main id="inicio">
+      <section class="hero">
+        <div>
+          <small>Versátil &nbsp; / &nbsp; Laguna, SC</small>
+          <h1>Do centro<br /><i>à orla.</i></h1>
+          <div class="actions">
+            <a class="cta" href="#colecao"
+              >Ver coleção <span aria-hidden="true">→</span></a
+            ><button class="play" data-film="look">
+              ▷ &nbsp; Ver campanha
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="band">
+        <span>Até <b>12x</b> no cartão</span><span><b>5% off</b> no Pix</span
+        ><span>Frete grátis a partir de <b>R$ 299</b></span>
+      </div>
+      <section class="news" id="novidades">
+        <div class="news-heading">
+          <small>Seleção Versátil</small>
+          <h2>Novidades</h2>
+          <a href="#colecao"
+            >Explorar a coleção <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div id="new"></div>
+      </section>
+      <section class="shop" id="colecao">
+        <div class="title">
+          <h2>Coleção</h2>
+          <input
+            type="search"
+            id="search"
+            placeholder="Buscar uma peça"
+            aria-label="Buscar na coleção"
+          />
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="tools">
+          <select aria-label="Estilo" id="styleChoice">
+            <option value="">Estilo</option></select
+          ><select aria-label="Tamanho" id="size">
+            <option value="">Tamanho</option></select
+          ><select aria-label="Cor" id="color">
+            <option value="">Cor</option></select
+          ><button id="clear">Limpar filtros</button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+      <section id="look">
+        <img
+          loading="lazy"
+          src="./assets/images/look.webp"
+          alt="Camisa de linho, calça chino e cinto de couro"
+        />
+        <form id="bundle">
+          <small>Compre o look</small>
+          <h2>Linho <i>e areia.</i></h2>
+          <p>Escolha o tamanho de cada peça.</p>
+          <div id="pieces"></div>
+          <button class="add">
+            Adicionar as três · <span id="totalLook"></span>
+          </button>
+        </form>
+      </section>
+      <section class="story" id="historia">
+        <figure>
+          <img
+            loading="lazy"
+            src="./assets/images/equipe-restaurada.webp"
+            alt="Equipe da Versátil com o troféu"
+          />
+          <figcaption>
+            Foto restaurada · <button id="original">Ver original</button>
+          </figcaption>
+        </figure>
+        <div>
+          <small>Prêmio Top de Mídia &nbsp; / &nbsp; 2026</small>
+          <h2>Laguna lembrou<br /><i>da gente.</i></h2>
+          <p>
+            Em 2026, a Versátil foi a loja de moda masculina mais lembrada de
+            Laguna no Top de Mídia. A equipe do Portinho comemora o sexto ano
+            consecutivo dessa conquista.
+          </p>
+          <button class="play" data-film="loja">
+            ▷ &nbsp; Conheça a Versátil
+          </button>
+        </div>
+      </section>
+      <section class="visit" id="loja">
+        <div>
+          <small>Portinho &nbsp; / &nbsp; Laguna, SC</small>
+          <h2>Venha <i>provar.</i></h2>
+          <p>
+            Av. Calistrato Müller Salles, 1524<br />Portinho, Laguna · SC<br /><a
+              class="play"
+              target="_blank"
+              data-talk="Qual o horário de atendimento de hoje?"
+              >Consultar horário ↗</a
+            ><br /><br />Desde 2019 no Portinho. Fale com a equipe para conferir
+            tamanhos e reservar suas peças antes de passar na loja.
+          </p>
+          <div class="actions">
+            <a class="cta" id="wa" target="_blank" rel="noopener"
+              ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.5 3.5A11.9 11.9 0 0 0 12 0 11.9 11.9 0 0 0 1.7 18L0 24l6.2-1.6A12 12 0 0 0 12 24a12 12 0 0 0 8.5-20.5ZM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A10 10 0 1 1 12 22Zm5.5-7.5c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.7-.8-2.8-1.5-4-3.5-.3-.5.3-.5.9-1.8.1-.2 0-.5 0-.7l-1-2.4c-.3-.6-.6-.5-.8-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.7 5.8 5.1 2.2 1 3.1 1 4.2.8.7-.1 1.8-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4Z"
+                /></svg
+              >Falar no WhatsApp</a
+            ><a
+              class="play"
+              target="_blank"
+              rel="noopener"
+              href="https://www.google.com/maps/search/?api=1&query=Av+Calistrato+Muller+Salles+1524+Portinho+Laguna+SC"
+              >Como chegar ↗</a
+            >
+          </div>
+        </div>
+        <img
+          loading="lazy"
+          src="./assets/images/fachada-ampliada.jpg"
+          alt="Fachada da loja Versátil no Portinho"
+        />
+      </section>
+      <section class="social">
+        <div>
+          <small>Na loja e nas ruas</small>
+          <h2>Versátil <i>em Laguna.</i></h2>
+          <a
+            class="insta"
+            href="https://www.instagram.com/lojaversatil013/"
+            target="_blank"
+            rel="noopener"
+            >@lojaversatil013 ↗</a
+          >
+          <button class="play" id="feed">Carregar Instagram</button>
+          <p role="status" id="loading"></p>
+          <div id="embed"></div>
+        </div>
+        <div>
+          <small>Primeira compra</small>
+          <h2>Fique por dentro.</h2>
+          <p>
+            <a
+              target="_blank"
+              data-talk="Quero receber novidades da Versátil pelo WhatsApp. Podem me cadastrar?"
+              >Receber novidades pelo WhatsApp ↗</a
+            >
+          </p>
+          <a
+            target="_blank"
+            data-talk="É minha primeira compra. Há algum cupom disponível?"
+            >Consultar cupom de boas-vindas ↗</a
+          >
+        </div>
+      </section>
+      <a
+        class="seller"
+        target="_blank"
+        data-talk="Pode me ajudar a escolher uma peça?"
+        aria-label="Conversar com a equipe pelo WhatsApp"
+        ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M20.5 3.5A11.9 11.9 0 0 0 12 0 11.9 11.9 0 0 0 1.7 18L0 24l6.2-1.6A12 12 0 0 0 12 24a12 12 0 0 0 8.5-20.5ZM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A10 10 0 1 1 12 22Zm5.5-7.5c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.7-.8-2.8-1.5-4-3.5-.3-.5.3-.5.9-1.8.1-.2 0-.5 0-.7l-1-2.4c-.3-.6-.6-.5-.8-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.7 5.8 5.1 2.2 1 3.1 1 4.2.8.7-.1 1.8-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4Z"
+          /></svg
+        ><span>Fale com a Versátil</span><b aria-hidden="true">↗</b></a
+      ><button id="cartJump">Ver carrinho</button>
+    </main>
+    <footer>
+      <img src="./assets/images/marca.png" alt="Versátil" />© Versátil Moda
+      Masculina <a href="#inicio">Voltar ao topo ↑</a>
+    </footer>
+    <dialog aria-labelledby="caption">
+      <div class="dh">
+        <span id="caption"></span
+        ><button
+          class="close"
+          aria-label="Fechar"
+          onclick="this.closest('dialog').close()"
+        >
+          ×
+        </button>
+      </div>
+      <div id="media"></div>
+    </dialog>
+    <div class="scrim" id="scrim"></div>
+    <aside
+      aria-label="Carrinho"
+      aria-hidden="true"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="dh">
+        <h2 class="display">Seu carrinho</h2>
+        <span id="bagQty"></span
+        ><button class="close" id="closeCart" aria-label="Fechar carrinho">
+          &times;
+        </button>
+      </div>
+      <div class="bagScroll">
+        <div id="notice" role="status"></div>
+        <div class="ship">
+          <svg
+            width="23"
+            height="20"
+            viewBox="0 0 24 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M3 15H1V3h13v12H7m7-9h5l4 5v4h-2m-4 0h-3M18 7v4h5" />
+            <circle cx="5" cy="15" r="2" />
+            <circle cx="19" cy="15" r="2" /></svg
+          ><span id="shipTxt"></span>
+          <div class="bar"><i id="shipBar"></i></div>
+        </div>
+        <ul class="items" id="items"></ul>
+        <div class="orderFields">
+          <details class="buyer">
+            <summary>Identificar pedido (opcional)</summary>
+            <label for="buyerName">Seu nome</label
+            ><input
+              id="buyerName"
+              maxlength="80"
+              autocomplete="name"
+              placeholder="Como podemos chamar você?"
+            />
+          </details>
+          <form id="freight">
+            <input
+              id="cep"
+              autocomplete="postal-code"
+              maxlength="9"
+              inputmode="numeric"
+              aria-label="CEP"
+              placeholder="Seu CEP"
+            /><button>Simular frete</button>
+          </form>
+          <p id="estimate" aria-live="polite"></p>
+          <button id="keepShopping">← Continuar comprando</button>
+        </div>
+      </div>
+      <div class="foot">
+        <div class="row">
+          <span>Subtotal</span><span aria-live="polite" id="sub">R$ 0,00</span>
+        </div>
+        <div class="row pix">
+          <span>Total no Pix <em>−5%</em></span
+          ><span id="pix">R$ 0,00</span>
+        </div>
+        <p id="pdfStatus" role="status"></p>
+        <a
+          class="go slant"
+          id="checkout"
+          target="_blank"
+          rel="noopener"
+          aria-disabled="true"
+          href="#"
+          >Enviar pedido no WhatsApp ↗</a
+        >
+        <p id="next" role="status"></p>
+      </div>
+    </aside>
+
+    <script src="./vendor/jspdf.js"></script>
+    <script src="./js/catalog.js"></script>
+    <script src="./js/collection.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/controls.js"></script>
+    <script src="./js/media.js"></script>
+    <script src="./js/shopping.js"></script>
+    <script src="./js/delivery.js"></script>
+    <script src="./js/motion.js"></script>
+    <script src="./js/navigation.js"></script>
+    <script src="./js/pdf.js"></script>
+    <script src="./js/checkout.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

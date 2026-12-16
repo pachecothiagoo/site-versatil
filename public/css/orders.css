@@ -1,0 +1,72 @@
+.pdf-button {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #b6a381;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 13px;
+  margin: 4px 0 8px;
+  background: #eee7d9;
+  color: #30271a;
+}
+.pdf-button:hover {
+  background: #e3d5bb;
+}
+.pdf-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#pdfStatus {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #624918;
+  margin: 0 0 10px;
+}
+#pdfStatus:empty {
+  display: none;
+}
+.buyer {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.buyer summary {
+  min-height: 36px;
+  line-height: 36px;
+  cursor: pointer;
+}
+.buyer label {
+  display: block;
+}
+.buyer input {
+  border-bottom: 1px solid #b6a381;
+  padding: 8px 0;
+  margin: 4px 0 10px;
+  width: 100%;
+  font-size: 16px;
+}
+.foot {
+  flex: none;
+}
+#drawer .items {
+  flex: 1;
+  min-height: 100px;
+}
+@media (max-height: 720px) {
+  #drawer .items {
+    flex: none;
+    max-height: 27svh;
+    min-height: 0;
+  }
+  #drawer {
+    overflow-y: auto;
+  }
+  #drawer .dh {
+    position: sticky;
+    top: -12px;
+    background: #faf8f4;
+    z-index: 1;
+  }
+  #drawer .foot {
+    padding-top: 8px;
+  }
+}

@@ -1,0 +1,17 @@
+data/
+.env
+node_modules/
+/output/
+/*.tgz
+/*.zip
+/apresentacao-cliente.mp4
+/Roteiro-apresentacao-Versatil.txt
+/*.png
+!/Versatil-logo.png
+/*.jpg
+!/FaixadaVersatl.jpg
+.env.*
+!.env.example
+/legacy/
+/.local-tools/
+/Versatil.html

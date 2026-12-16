@@ -1,0 +1,15 @@
+{
+  "name": "versatil-loja",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loja Versátil com resumo do pedido em PDF e link no WhatsApp",
+  "scripts": {
+    "start": "node server.cjs",
+    "dev": "node --watch server.cjs",
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/http.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

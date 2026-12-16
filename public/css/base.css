@@ -1,0 +1,771 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+}
+body {
+  margin: 0;
+  background: #f8f6f1;
+  color: #211e19;
+  font:
+    15px Arial,
+    sans-serif;
+}
+a,
+button {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+img,
+video {
+  display: block;
+  width: 100%;
+}
+header,
+.row,
+.dh,
+.qty,
+.title,
+footer,
+nav,
+.actions,
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+header {
+  background: #100f0d;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 0 5%;
+  height: 76px;
+  font-size: 14px;
+}
+header img {
+  width: 108px;
+}
+nav {
+  gap: 34px;
+}
+header a:hover,
+header button:hover,
+.play:hover {
+  color: #edcc89;
+}
+#openCart {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hero {
+  height: clamp(500px, 69vh, 850px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #100c08a6, transparent 68%),
+    url(../assets/images/campanha.webp) 50% 19% / cover;
+  color: white;
+  padding: 0 7%;
+}
+small,
+.eyebrow {
+  display: block;
+  font: bold 11px Arial;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: #93692f;
+}
+.hero small,
+.story small {
+  color: #efca87;
+}
+h1,
+h2 {
+  font: normal clamp(42px, 5vw, 84px)/1 Georgia;
+  letter-spacing: -0.045em;
+  margin: 22px 0;
+}
+h1 {
+  font-size: clamp(64px, 7.3vw, 132px);
+  line-height: 0.96;
+  margin: 24px 0 42px;
+}
+i {
+  font-weight: 400;
+}
+.actions {
+  justify-content: flex-start;
+  gap: 30px;
+}
+.cta,
+.go,
+.add {
+  display: block;
+  background: #201e1a;
+  color: white;
+  padding: 16px 22px;
+  text-align: center;
+  font-size: 14px;
+}
+.hero .cta {
+  background: #f7f2e7;
+  color: #17130d;
+}
+.cta:hover,
+.go:hover,
+.add:hover,
+.hero .cta:hover {
+  background: #caa362;
+  color: #111;
+}
+.play {
+  font-size: 14px;
+  border-bottom: 1px solid;
+  padding: 6px 0;
+}
+.band {
+  justify-content: center;
+  gap: 6vw;
+  background: #ebe5da;
+  font-size: 13px;
+  padding: 18px 2%;
+}
+.band b {
+  font-weight: 600;
+}
+.shop {
+  padding: 5vw;
+}
+.title h2 {
+  margin: 0;
+}
+.title input {
+  border-bottom: 1px solid #867f73;
+  padding: 10px 0;
+  width: 220px;
+}
+.filters {
+  display: flex;
+  gap: 24px;
+  margin: 32px 0 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.filters button {
+  padding-bottom: 6px;
+  color: #655f55;
+}
+.filters [aria-pressed="true"] {
+  border-bottom: 2px solid #996f36;
+  color: #14120f;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px 1.6vw;
+}
+.tile {
+  min-width: 0;
+}
+.plate {
+  width: 100%;
+  overflow: hidden;
+  display: block;
+  cursor: zoom-in;
+}
+.plate img {
+  aspect-ratio: 0.86;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+.plate:hover img {
+  transform: scale(1.04);
+}
+h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin: 15px 0 6px;
+}
+.price {
+  font-weight: bold;
+}
+.price small {
+  display: inline;
+  margin-left: 10px;
+  font: 13px Arial;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #655e51;
+}
+.sw,
+.sizes {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 13px 2px;
+}
+.sw button {
+  width: 19px;
+  height: 19px;
+  border: 1px solid #0002;
+}
+.sw button[aria-pressed="true"] {
+  outline: 1px solid;
+  outline-offset: 2px;
+}
+.sw:after {
+  content: attr(data-name);
+  font-size: 12px;
+  color: #625d55;
+}
+.sizes button {
+  font-size: 13px;
+  width: 34px;
+  height: 31px;
+  border-bottom: 1px solid #cbc4b8;
+}
+.sizes [aria-pressed="true"],
+.sizes button:hover {
+  background: #282521;
+  color: white;
+}
+.add {
+  width: 100%;
+  padding: 13px 0;
+}
+.warn {
+  font-size: 13px;
+  color: #933516;
+  margin: 6px 0;
+}
+.story,
+.visit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7vw;
+  padding: 6vw 10vw;
+}
+.story {
+  background: #191713;
+  color: #faf6ee;
+}
+.story img {
+  width: min(100%, 360px);
+  margin: auto;
+  max-height: 510px;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.story p,
+.visit p {
+  line-height: 1.7;
+  max-width: 440px;
+  margin: 22px 0 30px;
+}
+.visit img {
+  max-height: 520px;
+  object-fit: cover;
+}
+.visit .actions {
+  flex-wrap: wrap;
+}
+footer {
+  padding: 30px 5%;
+  background: #131210;
+  color: white;
+  font-size: 13px;
+}
+aside {
+  position: fixed;
+  right: 0;
+  inset-block: 0;
+  width: min(440px, 100%);
+  background: #faf8f4;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 0.25s;
+}
+.open aside {
+  visibility: visible;
+  transform: none;
+}
+.open {
+  overflow: hidden;
+}
+.open .scrim,
+dialog::backdrop {
+  background: #0009;
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+}
+.dh h2 {
+  font-size: 35px;
+}
+.close {
+  font-size: 30px;
+}
+.bar {
+  height: 3px;
+  background: #ddd;
+  margin-top: 12px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: #a67d39;
+}
+.items {
+  list-style: none;
+  padding: 0;
+  flex: 1;
+  overflow: auto;
+}
+.items li {
+  display: flex;
+  gap: 10px;
+  padding: 20px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+.items img {
+  width: 64px;
+  height: 85px;
+  object-fit: cover;
+}
+.items .price {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.m {
+  margin: 6px 0;
+  color: #686056;
+}
+.qty {
+  gap: 10px;
+  justify-content: start;
+  flex-wrap: wrap;
+}
+.qty button {
+  padding: 6px;
+  font-size: 13px;
+  text-decoration: underline;
+}
+.row {
+  margin: 16px 0;
+}
+.pix {
+  color: #80581b;
+}
+.go[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+dialog {
+  border: none;
+  background: #141310;
+  color: white;
+  padding: 0;
+  max-width: min(92vw, 900px);
+}
+dialog img,
+video {
+  max-height: 75vh;
+  object-fit: contain;
+}
+dialog .dh {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+@media (max-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .story,
+  .visit {
+    padding: 6vw;
+  }
+  .filters {
+    gap: 16px;
+  }
+}
+@media (max-width: 720px) {
+  header {
+    height: 64px;
+    font-size: 13px;
+    gap: 8px;
+  }
+  header img {
+    width: 82px;
+  }
+  nav {
+    gap: 16px;
+  }
+  nav a:nth-child(2),
+  #bagText {
+    display: none;
+  }
+  .hero {
+    height: 71svh;
+    min-height: 490px;
+    max-height: 660px;
+    background-position: 67% top;
+    background-image:
+      linear-gradient(0deg, #100c08dc, transparent 72%),
+      url(../assets/images/campanha.webp);
+    align-items: end;
+    padding: 0 6% 42px;
+  }
+  h1 {
+    font-size: 56px;
+    margin: 17px 0 28px;
+  }
+  .actions {
+    gap: 19px;
+  }
+  .cta {
+    padding: 14px;
+  }
+  .band {
+    font-size: 11px;
+    text-align: center;
+    gap: 12px;
+  }
+  .shop {
+    padding: 38px 4%;
+  }
+  .title {
+    display: block;
+  }
+  .title input {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .filters {
+    gap: 15px;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+  h3 {
+    font-size: 15px;
+    min-height: 35px;
+  }
+  .price small {
+    display: block;
+    margin: 5px 0;
+  }
+  .add {
+    font-size: 12px;
+  }
+  .sizes,
+  .sw {
+    gap: 6px;
+  }
+  .sw:after {
+    font-size: 11px;
+  }
+  .story,
+  .visit {
+    grid-template-columns: 1fr;
+    padding: 42px 7%;
+  }
+  .story img {
+    max-height: none;
+    width: 85%;
+  }
+  .visit img {
+    grid-row: 1;
+  }
+  footer {
+    font-size: 11px;
+  }
+  aside {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+@font-face {
+  font-family: Cormorant;
+  font-weight: 500;
+  font-style: normal;
+  src: url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2)
+    format("woff2");
+}
+@font-face {
+  font-family: Cormorant;
+  font-weight: 500;
+  font-style: italic;
+  src: url(../assets/fonts/cormorant-garamond-latin-500-italic.woff2)
+    format("woff2");
+}
+h1,
+h2,
+h1 i,
+h2 i {
+  font-family: Cormorant, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+header {
+  background: #0e0d0c;
+}
+header img {
+  width: 106px;
+}
+#openCart {
+  gap: 6px;
+}
+.hero {
+  background-position: 50% 6%;
+}
+.hero i,
+.story i {
+  color: #f2d7a7;
+}
+.hero .cta {
+  padding: 16px 0;
+  border-bottom: 1px solid #e6c897;
+  background: none;
+  color: white;
+  font-weight: 500;
+  font-size: 17px;
+}
+.hero .cta:hover {
+  color: #f1ce91;
+}
+.hero .actions {
+  gap: 42px;
+}
+.hero .play {
+  border: none;
+}
+.band {
+  background: #f0ebe2;
+}
+.story h2,
+.visit h2 {
+  font-size: clamp(46px, 5.1vw, 95px);
+}
+.story {
+  background: #171613;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5vw;
+  padding: 5vw 9vw;
+}
+.story figure {
+  margin: 0;
+}
+.story figure img {
+  width: min(100%, 400px);
+  aspect-ratio: 4/5;
+  max-height: none;
+  object-position: 50% 30%;
+}
+figcaption {
+  text-align: center;
+  margin-top: 12px;
+  color: #c7bba9;
+  font-size: 12px;
+}
+figcaption button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.story p,
+.visit p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.story p {
+  color: #dfdbd4;
+}
+.tile {
+  position: relative;
+}
+.tile h3 {
+  margin-right: 34px;
+}
+.tile .price {
+  font-size: 14px;
+  font-weight: 500;
+}
+.plate img {
+  aspect-ratio: 4/5;
+}
+.quick {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 34px;
+  height: 42px;
+  text-align: center;
+  font: 26px/42px Arial;
+  cursor: pointer;
+  list-style: none;
+}
+.quick::-webkit-details-marker {
+  display: none;
+}
+.quick:before {
+  content: "+";
+}
+details[open] .quick:before {
+  content: "−";
+}
+.tile .info {
+  position: relative;
+  padding-top: 1px;
+}
+.tile details {
+  margin-top: 10px;
+}
+.tile .sizes {
+  margin-top: 18px;
+}
+.tile details p {
+  font-size: 12px;
+}
+.grid {
+  gap: 26px 1.6vw;
+}
+.plate:after {
+  content: "Ampliar";
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: #191713cf;
+  padding: 8px 12px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-size: 12px;
+}
+.plate {
+  position: relative;
+}
+.plate:hover:after {
+  opacity: 1;
+}
+.tile .buy {
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-block;
+  border-bottom: 1px solid #ac9571;
+  padding-bottom: 4px;
+}
+.tile:has(details[open]) .buy {
+  display: none;
+}
+.visit h2 i {
+  color: #896330;
+}
+footer img {
+  width: 95px;
+}
+@media (max-width: 720px) {
+  header img {
+    width: 84px;
+  }
+  .hero {
+    background-position: 67% top;
+  }
+  .story {
+    grid-template-columns: 1fr;
+    padding: 44px 7%;
+  }
+  .hero .actions {
+    gap: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(56px, 16vw, 78px);
+  }
+  .story h2,
+  .visit h2 {
+    font-size: 46px;
+  }
+  .tile h3 {
+    margin-right: 24px;
+  }
+  .quick {
+    width: 23px;
+  }
+  .grid {
+    gap: 20px 12px;
+  }
+  .story figure img {
+    width: 100%;
+  }
+  footer img {
+    width: 68px;
+  }
+  .tile .price small {
+    font-size: 12px;
+  }
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/barlow-condensed-latin-700-normal.woff2)
+    format("woff2");
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url(../assets/fonts/barlow-condensed-latin-700-italic.woff2)
+    format("woff2");
+}
+@font-face {
+  font-family: DM;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: DM;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2");
+}
