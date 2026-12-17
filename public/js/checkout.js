@@ -38,6 +38,9 @@ $("#checkout").addEventListener(
         "Preparando o resumo do pedido para abrir o WhatsApp…";
     }
     pdfBusy = true;
+    const button = $("#checkout");
+    button.dataset.phase = "prepare";
+    let resultLabel = "Resumo pronto · Abrir novamente ↗";
     $("#checkout").setAttribute("aria-busy", "true");
     $("#checkout").textContent = "Preparando pedido…";
     $("#pdfStatus").textContent = "Gerando o resumo com fotos…";
@@ -64,6 +67,8 @@ $("#checkout").addEventListener(
         ) {
           const file = await createOrderPdf(order);
           $("#pdfStatus").textContent = "Salvando o PDF para gerar o link…";
+          button.dataset.phase = "upload";
+          button.textContent = "Salvando resumo…";
           const response = await fetch("/api/pedidos", {
             method: "POST",
             headers: { "Content-Type": "application/pdf" },
@@ -112,6 +117,7 @@ $("#checkout").addEventListener(
       if (tab && !tab.closed) tab.location.replace(destination);
       else window.location.assign(destination);
     } catch (error) {
+      resultLabel = "Tentar enviar novamente ↗";
       console.error(error);
       if (tab && !tab.closed) tab.close();
       $("#pdfStatus").textContent =
@@ -119,7 +125,8 @@ $("#checkout").addEventListener(
     } finally {
       pdfBusy = false;
       $("#checkout").setAttribute("aria-busy", "false");
-      $("#checkout").textContent = "Enviar pedido no WhatsApp ↗";
+      delete button.dataset.phase;
+      button.textContent = resultLabel;
     }
   },
   true,

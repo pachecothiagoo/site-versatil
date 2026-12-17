@@ -121,7 +121,17 @@
       form.hidden = mode.hidden = out.hidden = true;
       status.textContent =
         "Acesse a loja pelo servidor para entrar na sua conta.";
-    } else work(load);
+    } else
+      work(async () => {
+        modal.classList.add("loadingOptions");
+        providers.setAttribute("aria-busy", "true");
+        try {
+          await load();
+        } finally {
+          modal.classList.remove("loadingOptions");
+          providers.removeAttribute("aria-busy");
+        }
+      });
   };
   modal.querySelector(".close").onclick = () => modal.close();
   mode.onclick = () => {

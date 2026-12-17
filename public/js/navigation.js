@@ -41,10 +41,61 @@ cover.innerHTML =
   '"><span>Do centro à orla.</span>';
 guide.append(cover, guideText);
 document.body.append(guide);
-$("#findPiece").onclick = () => {
+const searchPanel = $("#quickSearch");
+const findButton = $("#findPiece");
+const quickInput = searchPanel.querySelector("input");
+findButton.setAttribute("aria-controls", searchPanel.id);
+findButton.setAttribute("aria-expanded", "false");
+let searchExit;
+function toggleSearch(open) {
+  searchExit?.cancel();
+  findButton.setAttribute("aria-expanded", String(open));
+  searchPanel.inert = !open;
+  if (open) {
+    searchPanel.hidden = false;
+    quickInput.value = $("#search").value;
+    quickInput.focus();
+  }
+  const frames = [{ clipPath: "inset(0 0 0 90%)" }, { clipPath: "inset(0)" }];
+  searchExit = move(searchPanel, open ? frames : frames.reverse(), 150);
+  if (!open) {
+    if (searchExit)
+      searchExit.finished.then(
+        () => (searchPanel.hidden = true),
+        () => {
+          if (reduced.matches && searchPanel.inert) searchPanel.hidden = true;
+        },
+      );
+    else searchPanel.hidden = true;
+  }
+}
+findButton.onclick = () =>
+  toggleSearch(findButton.getAttribute("aria-expanded") !== "true");
+quickInput.oninput = () => {
+  $("#search").value = quickInput.value;
+  drawGrid();
+};
+searchPanel.onsubmit = (e) => {
+  e.preventDefault();
+  toggleSearch(false);
   $("#search").focus({ preventScroll: true });
   $("#colecao").scrollIntoView({ block: "start" });
 };
+searchPanel.onkeydown = (e) => {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    toggleSearch(false);
+    findButton.focus();
+  }
+};
+document.addEventListener("click", (e) => {
+  if (
+    !searchPanel.hidden &&
+    !searchPanel.contains(e.target) &&
+    !findButton.contains(e.target)
+  )
+    toggleSearch(false);
+});
 document.querySelector(".brand-line")?.remove();
 const revisit = document.createElement("button");
 revisit.id = "guideAgain";
@@ -153,7 +204,38 @@ toggleNav.setAttribute("aria-label", "Menu");
 toggleNav.setAttribute("aria-controls", "sections");
 $("header").prepend(toggleNav);
 function toggleSections(open) {
-  mobileNav.classList.toggle("expanded", open);
+  runs.get(mobileNav)?.cancel();
+  if (
+    !open &&
+    mobileNav.classList.contains("expanded") &&
+    !reduced.matches &&
+    innerWidth <= 760
+  ) {
+    mobileNav.inert = true;
+    const exit = move(
+      mobileNav,
+      [
+        { scale: "1", opacity: 1 },
+        { scale: ".97 .92", opacity: 0 },
+      ],
+      120,
+    );
+    exit.finished.then(
+      () => {
+        mobileNav.classList.remove("expanded");
+        mobileNav.inert = false;
+      },
+      () => {
+        if (reduced.matches) {
+          mobileNav.classList.remove("expanded");
+          mobileNav.inert = false;
+        }
+      },
+    );
+  } else {
+    mobileNav.inert = false;
+    mobileNav.classList.toggle("expanded", open);
+  }
   toggleNav.setAttribute("aria-expanded", String(open));
   toggleNav.innerHTML =
     '<svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.6"><path d="' +
@@ -163,7 +245,7 @@ function toggleSections(open) {
     move(
       mobileNav,
       [
-        { opacity: 0.6, translate: "0 -6px" },
+        { opacity: 0.6, scale: ".97 .92" },
         { opacity: 1, translate: "0 0" },
       ],
       160,
@@ -171,9 +253,12 @@ function toggleSections(open) {
 }
 toggleSections(false);
 toggleNav.onclick = () =>
-  toggleSections(!mobileNav.classList.contains("expanded"));
+  toggleSections(toggleNav.getAttribute("aria-expanded") !== "true");
 document.addEventListener("click", (e) => {
-  if (mobileNav.classList.contains("expanded") && !toggleNav.contains(e.target))
+  if (
+    mobileNav.classList.contains("expanded") &&
+    !e.composedPath().includes(toggleNav)
+  )
     toggleSections(false);
 });
 document.addEventListener("keydown", (e) => {
@@ -185,3 +270,55 @@ document.addEventListener("keydown", (e) => {
 matchMedia("(max-width:760px)").addEventListener("change", () =>
   toggleSections(false),
 );
+
+const sectionInk = $(".sectionInk");
+function positionInk() {
+  const active = mobileNav.querySelector("[aria-current]");
+  sectionInk.style.transform = active?.offsetWidth
+    ? "translateX(" +
+      active.offsetLeft +
+      "px) scaleX(" +
+      active.offsetWidth +
+      ")"
+    : "scaleX(0)";
+}
+new MutationObserver(positionInk).observe(mobileNav, {
+  attributes: true,
+  subtree: true,
+  attributeFilter: ["aria-current"],
+});
+new ResizeObserver(positionInk).observe(mobileNav);
+document.fonts.ready.then(positionInk);
+
+const pageProgress = $(".pageProgress");
+let progressFrame;
+function scheduleProgress() {
+  if (progressFrame) return;
+  progressFrame = requestAnimationFrame(() => {
+    progressFrame = 0;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const fraction = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+    pageProgress.style.transform = "scaleX(" + fraction + ")";
+  });
+}
+window.addEventListener("scroll", scheduleProgress, { passive: true });
+window.addEventListener("resize", scheduleProgress);
+new ResizeObserver(scheduleProgress).observe(document.body);
+scheduleProgress();
+
+const heroLink = $(".hero .cta");
+const arrow = heroLink.querySelector("span");
+const fineMotion = matchMedia(
+  "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
+);
+heroLink.onpointermove = (e) => {
+  if (!fineMotion.matches || e.pointerType !== "mouse") return;
+  const r = heroLink.getBoundingClientRect();
+  arrow.style.translate =
+    ((e.clientX - r.left) / r.width - 0.5) * 6 +
+    "px " +
+    ((e.clientY - r.top) / r.height - 0.5) * 4 +
+    "px";
+};
+heroLink.onpointerleave = fineMotion.onchange = () =>
+  arrow.style.removeProperty("translate");

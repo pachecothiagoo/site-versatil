@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./css/storefront.css" />
     <link rel="stylesheet" href="./css/orders.css" />
     <link rel="stylesheet" href="./css/cart.css" />
+    <link rel="stylesheet" href="./css/navigation-motion.css" />
     <!-- Font licenses in assets/fonts/LICENSE.txt -->
   </head>
   <body>
@@ -29,7 +30,7 @@
           rel="noopener"
           >Instagram ↗</a
         >
-      </nav>
+      <span class="sectionInk" aria-hidden="true"></span></nav>
       <div class="utilities">
         <button id="myAccount" aria-label="Minha conta" title="Minha conta">
           <svg
@@ -73,6 +74,8 @@
           ><span id="bagText">Carrinho</span> (<span id="count">0</span>)
         </button>
       </div>
+      <form id="quickSearch" role="search" hidden><input type="search" aria-label="Pesquisar peças" placeholder="Buscar uma peça" /><button aria-label="Ver resultados">Buscar</button></form>
+      <span class="pageProgress" aria-hidden="true"></span>
     </header>
     <main id="inicio">
       <section class="hero">

@@ -24,6 +24,8 @@ function bagSelect(i, k, field, values, label) {
 }
 function renderBag(n, sub) {
   drawer.classList.toggle("isEmpty", !n);
+  if ($("#checkout").getAttribute("aria-busy") !== "true")
+    $("#checkout").textContent = "Enviar pedido no WhatsApp ↗";
   $("#bagQty").textContent = n + " " + (n === 1 ? "peça" : "peças");
   $("#pdfStatus").replaceChildren();
   $("#items").innerHTML = cart
