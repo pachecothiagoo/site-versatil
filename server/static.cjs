@@ -16,7 +16,7 @@ module.exports = async function servePublic(req, res, pathname) {
     ? "/index.html"
     : pathname;
   if (
-    file != "/index.html" &&
+    file != "/admin.html" && file != "/index.html" &&
     !/^\/(assets\/(images|fonts|videos)|css|js|vendor)\/[\w.-]+$/.test(file)
   )
     return false;

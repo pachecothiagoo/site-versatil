@@ -11,6 +11,12 @@ try {
 } catch (e) {
   cart = [];
 }
+if (catalogAvailable && location.protocol !== "file:") {
+  for (const item of cart) {
+    const product = P.find((p) => p.id === item.id);
+    if (product) item.p = product.p;
+  }
+}
 const save = () => {
   try {
     localStorage.setItem("versatil-cart", JSON.stringify(cart));

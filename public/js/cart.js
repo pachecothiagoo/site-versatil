@@ -9,6 +9,9 @@ function bagSelect(i, k, field, values, label) {
     " de " +
     i.n +
     '">' +
+    (!values.includes(i[field])
+      ? '<option value="" disabled selected>Escolha outra opção</option>'
+      : "") +
     values
       .map(
         (v) =>
