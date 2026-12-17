@@ -52,6 +52,11 @@ function json(res, status, obj) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
+    const photo = url.pathname.match(/^\/api\/catalogo\/foto\/(1[0-8]|[1-9])$/);
+    if (req.method === "GET" && photo)
+      return await require("./catalog.cjs").photo(res, photo[1]);
+    if (req.method === "GET" && url.pathname === "/api/catalogo.js")
+      return await require("./catalog.cjs")(res);
     if (url.pathname.startsWith("/api/account/"))
       return await require("./accounts.cjs")(req, res, url.pathname.slice(13));
     if (

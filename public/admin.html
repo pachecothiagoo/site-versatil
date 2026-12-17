@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Catálogo · Administração Versátil</title>
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body>
+    <header>
+      <img src="./assets/images/marca.png" alt="Versátil" /><a href="/"
+        >Ver loja ↗</a
+      >
+    </header>
+    <main>
+      <h1>Administrar catálogo</h1>
+      <button id="login">Entrar com Google</button
+      ><button id="logout" hidden>Sair da conta</button>
+      <p id="status" role="status"></p>
+      <form hidden id="editor">
+        <label>Peça<select id="product"></select></label>
+        <fieldset id="fields">
+          <label
+            >Preço (R$)<input
+              id="price"
+              type="number"
+              step=".01"
+              min=".01"
+              max="999999.99"
+              required
+          /></label>
+          <fieldset>
+            <legend>Cores disponíveis</legend>
+            <div id="colors"></div>
+          </fieldset>
+          <label
+            >Foto principal<img
+              id="preview"
+              alt="Prévia da foto da peça" /><input
+              id="photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp" /></label
+          ><button>Publicar alterações</button>
+        </fieldset>
+      </form>
+    </main>
+    <script src="./js/catalog.js"></script>
+    <script type="module" src="./js/admin.js"></script>
+  </body>
+</html>

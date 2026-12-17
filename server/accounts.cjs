@@ -20,8 +20,8 @@ function db() {
 }
 const digest = (value) =>
   crypto.createHash("sha256").update(value).digest("hex");
-function config() {
-  if (process.env.VERCEL && !process.env.FIREBASE_PROJECT_ID && !process.env.FIREBASE_API_KEY && !process.env.FIREBASE_AUTH_DOMAIN) {
+function config(useStoreProject = !!process.env.VERCEL) {
+  if (useStoreProject && !process.env.FIREBASE_PROJECT_ID && !process.env.FIREBASE_API_KEY && !process.env.FIREBASE_AUTH_DOMAIN) {
     return {
       apiKey: "AIzaSyC9y73bEnje2AGVRkzsd8-EUEsn3fs1fag",
       authDomain: "versatil-loja-pacheco.firebaseapp.com",
@@ -42,6 +42,7 @@ module.exports = async function account(req, res, route) {
     });
     res.end(JSON.stringify(data));
   };
+  if (req.method === "GET" && route === "catalog-config") return send(200, config(true));
   const cookie =
     req.headers.cookie?.match(
       /(?:^|; )versatil_session=([a-f0-9]{64})(?:;|$)/,

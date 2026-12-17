@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() { return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'pacthiagolag@gmail.com'
+        && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    match /acesso/editor { allow get: if isOwner(); }
+    match /catalogo/{produto} {
+      allow read: if true;
+      allow update: if isOwner()
+        && produto.matches('([1-9]|1[0-8])')
+        && request.resource.data.keys().hasOnly(['centavos', 'cores', 'foto', 'nome', 'temFoto'])
+        && request.resource.data.nome == resource.data.nome
+        && request.resource.data.temFoto == (request.resource.data.foto != '')
+        && request.resource.data.centavos is int && request.resource.data.centavos > 0
+        && request.resource.data.centavos <= 99999999
+        && request.resource.data.cores is list && request.resource.data.cores.size() > 0
+        && request.resource.data.cores.size() <= 13
+        && request.resource.data.cores.hasOnly(['pr','of','gr','ar','mr','ol','vi','ca','jn','ma','ve','li','az'])
+        && request.resource.data.foto is string && request.resource.data.foto.size() <= 450000
+        && (request.resource.data.foto == '' || request.resource.data.foto.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'));
+    }
+  }
+}

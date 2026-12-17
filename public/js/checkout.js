@@ -26,6 +26,17 @@ $("#checkout").addEventListener(
     e.preventDefault();
     e.stopImmediatePropagation();
     if (!cart.length || pdfBusy) return;
+    if (
+      !catalogAvailable ||
+      cart.some(
+        (item) => !byId(item.id)?.k.some((color) => C[color][1] === item.k),
+      )
+    ) {
+      $("#pdfStatus").textContent = catalogAvailable
+        ? "Uma cor saiu do catálogo. Escolha outra cor na sacola antes de enviar."
+        : "Catálogo indisponível. Recarregue a página para consultar os preços atuais.";
+      return;
+    }
     const order = pdfSnapshot();
     const baseMessage = decodeURIComponent(
       $("#checkout").href.split("?text=")[1] || "",

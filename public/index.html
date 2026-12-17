@@ -346,6 +346,11 @@
 
     <script src="./vendor/jspdf.js"></script>
     <script src="./js/catalog.js"></script>
+    <script src="./js/published.js"></script>
+    <script>
+      if (location.protocol === "file:") catalogAvailable = true;
+      else document.write('<scr' + 'ipt src="/api/catalogo.js"><\/script>');
+    </script>
     <script src="./js/collection.js"></script>
     <script src="./js/cart.js"></script>
     <script src="./js/controls.js"></script>
