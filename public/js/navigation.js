@@ -173,7 +173,7 @@ toggleSections(false);
 toggleNav.onclick = () =>
   toggleSections(!mobileNav.classList.contains("expanded"));
 document.addEventListener("click", (e) => {
-  if (mobileNav.classList.contains("expanded") && !toggleNav.contains(e.target))
+  if (mobileNav.classList.contains("expanded") && !e.composedPath().includes(toggleNav))
     toggleSections(false);
 });
 document.addEventListener("keydown", (e) => {

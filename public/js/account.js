@@ -25,6 +25,24 @@
       throw Error(result.error || "Tente novamente em instantes.");
     return result;
   }
+  const adminLink = document.querySelector("#adminLink");
+  let checkedUser;
+  async function refreshAdminLink() {
+    const user = session.cloud && sdk?.client.currentUser;
+    if (!user || checkedUser !== user) adminLink.hidden = true;
+    if (!user || !modal.open || checkedUser === user) return;
+    try {
+      const { getFirestore, doc, getDocFromServer } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+      await getDocFromServer(doc(getFirestore(sdk.client.app), "acesso", "editor"));
+      if (sdk.client.currentUser === user) {
+        checkedUser = user;
+        adminLink.hidden = false;
+      }
+    } catch (error) {
+      if (error.code !== "permission-denied" && sdk.client.currentUser === user)
+        status.textContent = "Não foi possível consultar as permissões. Feche e abra a conta para tentar novamente.";
+    }
+  }
   function render() {
     const signed = !!session.email;
     entry.classList.toggle("signed", signed);
@@ -47,6 +65,8 @@
       : "Entrar →";
     mode.textContent = registering ? "Já tenho conta" : "Criar uma conta";
     status.textContent = session.email || "";
+    if (!signed) checkedUser = null;
+    refreshAdminLink();
   }
   async function work(action) {
     if (modal.dataset.busy) return;
